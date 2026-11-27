@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Cédula Patrimonial - Iglesia de Santa Inés de Motepuliciano</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fdf6ec 0%, #f4ebd0 100%);
+            color: #2c221e;
+            padding: 12px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(88, 51, 19, 0.15);
+            overflow: hidden;
+            border: 1px solid #e6d2b5;
+            margin-bottom: 30px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #421c08 0%, #2b1104 100%);
+            color: #fff;
+            padding: 22px 24px;
+            text-align: center;
+            position: relative;
+        }
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid #f3d7b5;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+        .school-name {
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #f3d7b5;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .subject-line {
+            font-size: 13px;
+            color: #ffe8cc;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .church-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .church-icon {
+            width: 56px;
+            height: 56px;
+            fill: #f3d7b5;
+            flex-shrink: 0;
+        }
+      
+        h1 {
+            font-size: 23px;
+            margin-bottom: 4px;
+            font-family: Georgia, serif;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #f3d7b5;
+        }
+
+        /* VISTA EXCLUSIVA DE IMAGEN DE LA CÉDULA (SOLO LA IMAGEN) */
+        .cedula-only-box {
+            text-align: center;
+            background: #fdfaf5;
+            border: 1px solid #e6d2b5;
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .cedula-poster {
+            width: 100%;
+            max-width: 780px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 12px;
+            border: 1px solid #d4b58f;
+            box-shadow: 0 6px 18px rgba(88, 51, 19, 0.12);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf4e8;
+            padding: 10px;
+            gap: 6px;
+            justify-content: center;
+            border-bottom: 2px solid #e6d2b5;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: #ffffff;
+            color: #583313;
+            border: 1px solid #d4b58f;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #583313;
+            color: #ffffff;
+            border-color: #583313;
+        }
+
+        .content { padding: 18px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .cedula-block {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #583313;
+            font-size: 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid #c27803;
+            padding-left: 10px;
+            font-family: Georgia, serif;
+        }
+        p, li { font-size: 14px; color: #4a3b32; margin-bottom: 12px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ebd9c2; text-align: left; }
+        td:first-child { font-weight: bold; color: #583313; width: 35%; }
+
+        .timeline-item {
+            background: #fdfaf5;
+            border-left: 4px solid #583313;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+        }
+
+        .biblio-item {
+            background: #fdfaf5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ebd9c2;
+            font-size: 13px;
+        }
+
+        /* VISTAS DE SECCIONES / VIDEOS GRANDES EN LA MISMA PÁGINA */
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        .video-box {
+            background: #fdfaf5;
+            border: 1px solid #e6d2b5;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+        .video-frame-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 72%;
+            min-height: 340px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a120d;
+            margin-top: 12px;
+            border: 1px solid #d4b58f;
+        }
+        .video-frame-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-box video {
+            width: 100%;
+            min-height: 320px;
+            max-height: 520px;
+            border-radius: 12px;
+            background: #1a120d;
+            margin-top: 10px;
+        }
+        .upload-label {
+            display: inline-block;
+            margin-top: 12px;
+            background: #c27803;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .upload-label input[type="file"] {
+            display: none;
+        }
+        .pending-note {
+            background: #fff8f0;
+            border: 1px dashed #c27803;
+            border-radius: 10px;
+            padding: 14px;
+            color: #583313;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* BOTONES INFERIORES DE NAVEGACIÓN INTERNA */
+        .bottom-actions {
+            background: #fcf4e8;
+            padding: 16px;
+            border-top: 2px solid #e6d2b5;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media(min-width: 540px) {
+            .bottom-actions { grid-template-columns: 1fr 1fr; }
+        }
+        .action-btn {
+            background: #ffffff;
+            color: #421c08;
+            border: 1.5px solid #583313;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .action-btn:hover {
+            background: #fff3e0;
+        }
+        .action-btn.active {
+            background: #421c08;
+            color: #ffffff;
+        }
+
+        footer {
+            background: #f4ebd0;
+            padding: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: #583313;
+            border-top: 1px solid #e6d2b5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="lang-bar">
+                <button class="lang-btn" id="btn-lang" onclick="toggleLanguage()">🌐 English</button>
+            </div>
+            <p class="school-name" id="header-school">Bachillerato General Oficial Gabino Barreda</p>
+            <p class="subject-line" id="header-subject">Materia de Artes • Cédula de Registro y Catalogación Patrimonial</p>
+            <h1 class="church-heading">
+                <svg class="church-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 2h2v3h2v2h-2v2.18l5 2.5V22h-4v-5a2 2 0 0 0-4 0v5H6V11.68l5-2.5V7H9V5h2V2zm1 9.5L8 13.5V20h2v-3a2 2 0 0 1 4 0v3h2v-6.5l-4-2z"/>
+                </svg>
+                <span id="header-title">Iglesia de Santa Inés de Motepuliciano</span>
+            </h1>
+            <p class="subtitle" id="header-subtitle">Puebla, México</p>
+        </header>
+
+        <!-- VISTA DE PESTAÑAS DE INFORMACIÓN (GENERAL, ARQUITECTURA, HISTORIA, BIBLIOGRAFÍA) -->
+        <div class="view-section active" id="view-info">
+            <div class="nav-tabs">
+                <button class="tab-btn active" id="tab-0" onclick="switchTab(0)">1. General</button>
+                <button class="tab-btn" id="tab-1" onclick="switchTab(1)">2. Arquitectura</button>
+                <button class="tab-btn" id="tab-2" onclick="switchTab(2)">3. Historia</button>
+                <button class="tab-btn" id="tab-3" onclick="switchTab(3)">4. Bibliografía</button>
+            </div>
+
+            <div class="content" id="info-content-area">
+                <!-- 1. GENERAL -->
+                <div class="tab-pane active" id="pane-0">
+                    <div class="cedula-block">
+                        <h2 id="h2-general-single">Datos de Identificación General</h2>
+                        <div id="table-general-single"></div>
+                    </div>
+                </div>
+
+                <!-- 2. ARQUITECTURA -->
+                <div class="tab-pane" id="pane-1">
+                    <div class="cedula-block">
+                        <h2 id="h2-arq-single">Descripción Arquitectónica</h2>
+                        <div id="body-arq-single"></div>
+                    </div>
+                </div>
+
+                <!-- 3. HISTORIA -->
+                <div class="tab-pane" id="pane-2">
+                    <div class="cedula-block">
+                        <h2 id="h2-hist-single">Reseña Histórica y Cronología</h2>
+                        <div id="body-hist-single"></div>
+                    </div>
+                </div>
+
+                <!-- 4. BIBLIOGRAFÍA -->
+                <div class="tab-pane" id="pane-3">
+                    <div class="cedula-block">
+                        <h2 id="h2-bib-single">Bibliografía</h2>
+                        <div id="body-bib-single"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA EXCLUSIVA DE LA IMAGEN DE LA CÉDULA (SOLO LA IMAGEN) -->
+        <div class="view-section" id="view-cedula">
+            <div class="content">
+                <div class="cedula-only-box">
+                    <img class="cedula-poster" id="img-cedula-grande" src="https://i.postimg.cc/gc4pzbBm/Iglsia-de-Santa-Ines-de-Montepuliciano-20261126-16-261126-160144-page-0001.jpg" alt="Cédula Patrimonial Iglesia de Santa Inés de Motepuliciano">
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA 1: DIVERSIDAD CULTURAL -->
+        <div class="view-section" id="view-diversidad">
+            <div class="content">
+                <div class="video-box">
+                    <h2 id="vid-div-title">Diversidad cultural</h2>
+                    <div class="video-frame-wrap">
+                        <iframe data-src="https://drive.google.com/file/d/1hbqRGKGR-DuOAF_4M5cIbWPA7dgHQy3d/preview" allow="autoplay; fullscreen" allowfullscreen title="Diversidad cultural"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA 2: CORTOMETRAJE -->
+        <div class="view-section" id="view-cortometraje">
+            <div class="content">
+                <div class="video-box">
+                    <h2 id="vid-corto-title">Cortometraje</h2>
+                    <div class="video-frame-wrap">
+                        <iframe data-src="https://drive.google.com/file/d/1UWbYw1_Hk773I1HcqLX1y7qMyOsVeTMz/preview" allow="autoplay; fullscreen" allowfullscreen title="Cortometraje"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA 3: MINDFULNESS -->
+        <div class="view-section" id="view-mindfulness">
+            <div class="content">
+                <div class="video-box">
+                    <h2 id="vid-mind-title">Mindfulness</h2>
+                    <div class="pending-note" id="msg-mindfulness">
+                        Video aún pendiente por entregar.
+                    </div>
+                    <video id="video-mindfulness" controls style="display: none;"></video>
+                    <div>
+                        <label class="upload-label">
+                            <span id="vid-mind-upload">Agregar video: Mindfulness</span>
+                            <input type="file" accept="video/*" onchange="loadVideoFile(event, 'video-mindfulness', 'msg-mindfulness')">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTONES INFERIORES -->
+        <div class="bottom-actions">
+            <button class="action-btn" id="btn-cedula" onclick="switchView('cedula', 'btn-cedula')">
+                📄 <span id="btn-cedula-text">Cédula</span>
+            </button>
+            <button class="action-btn" id="btn-diversidad" onclick="switchView('diversidad', 'btn-diversidad')">
+                🎬 <span id="btn-div-text">Diversidad cultural</span>
+            </button>
+            <button class="action-btn" id="btn-cortometraje" onclick="switchView('cortometraje', 'btn-cortometraje')">
+                🎞️ <span id="btn-corto-text">Cortometraje</span>
+            </button>
+            <button class="action-btn" id="btn-mindfulness" onclick="switchView('mindfulness', 'btn-mindfulness')">
+                🧘 <span id="btn-mind-text">Mindfulness</span>
+            </button>
+        </div>
+
+        <footer id="footer-text">
+            Bachillerato General Oficial Gabino Barreda • Artes • Iglesia de Santa Inés de Motepuliciano • Puebla, México
+        </footer>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+
+        const i18n = {
+            es: {
+                pageTitle: "Cédula Patrimonial - Iglesia de Santa Inés de Motepuliciano",
+                langBtn: "🌐 English",
+                headerSchool: "Bachillerato General Oficial Gabino Barreda",
+                headerSubject: "Materia de Artes • Cédula de Registro y Catalogación Patrimonial",
+                headerTitle: "Iglesia de Santa Inés de Motepuliciano",
+                headerSubtitle: "Puebla, México",
+                tabs: ["1. General", "2. Arquitectura", "3. Historia", "4. Bibliografía"],
+                h2GeneralSingle: "Datos de Identificación General",
+                h2ArqSingle: "Descripción Arquitectónica",
+                h2HistSingle: "Reseña Histórica y Cronología",
+                h2BibSingle: "Bibliografía",
+                generalRows: [
+              
+                    ["Inmueble:", "Iglesia de Santa Inés de Motepuliciano"],
+                    ["Uso original:", "Religioso (Iglesia y exconvento de monjas dominicas)"],
+                    ["Uso actual:", "Culto católico"],
+                    ["Ubicación:", "Calle 3 Sur No. 903, Centro Histórico, Puebla, Pue."],
+                    ["Construcción:", "Siglo XVII (Fundado en 1626)"],
+                    ["Estilo:", "Barroco poblano sobrio"],
+                    ["Protección:", "Monumento Histórico (INAH)"]
+                ],
+                arqHtml: `
+                    <p><strong>Exterior:</strong> Presenta una planta de una sola nave cubierta con bóvedas de lunetos. Destacan notablemente sus portadas gemelas sobre la calle debido al riguroso diseño de clausura del coro alto de las religiosas.</p>
+                    <p><strong>Interior:</strong> Conserva altares neoclásicos de elegante estuco blanco que sustituyeron al programa barroco original, resguardando un hermoso ciprés central con la advocación de la santa titular.</p>
+                `,
+                histHtml: `
+                    <p>Fundado en <strong>1626</strong> por don Jerónimo Luna y doña Ana Carrillo para albergar a religiosas dominicas en la ciudad de Puebla, convirtiéndose en un referente de la vida conventual virreinal.</p>
+                    <div class="timeline-item"><strong>1620:</strong> Solicitud de licencias reales y eclesiásticas para la fundación del convento.</div>
+                    <div class="timeline-item"><strong>1626:</strong> Llegada formal de las primeras monjas fundadoras procedentes del convento de Santa Catalina de Siena.</div>
+                    <div class="timeline-item"><strong>1659:</strong> Consagración formal de la fábrica y el templo actual.</div>
+                    <div class="timeline-item"><strong>1861:</strong> Exclaustración de la comunidad religiosa a raíz de las Leyes de Reforma y posterior división del edificio.</div>
+                `,
+                bibHtml: `
+                    <div class="biblio-item">Amerlinck, M. C., &amp; Ramos Medina, M. (1995). <em>Conventos de monjas: Fundaciones en el México virreinal</em>. Grupo Condumex.</div>
+                    <div class="biblio-item">Leicht, H. (2016). <em>Las calles de Puebla: Estudio histórico</em> (12.ª ed.). Secretaría de Cultura y Turismo.</div>
+                    <div class="biblio-item">Loreto López, R. (2000). <em>Los conventos femeninos y el mundo urbano de la Puebla de los Ángeles del siglo XVIII</em>. El Colegio de México.</div>
+                `,
+                vidDivTitle: "Diversidad cultural",
+                vidCortoTitle: "Cortometraje",
+                vidMindTitle: "Mindfulness",
+                vidMindPending: "Video aún pendiente por entregar.",
+                vidMindUpload: "Agregar video: Mindfulness",
+                btnCedulaText: "Cédula",
+                btnDivText: "Diversidad cultural",
+                btnCortoText: "Cortometraje",
+                btnMindText: "Mindfulness",
+                footerText: "Bachillerato General Oficial Gabino Barreda • Artes • Iglesia de Santa Inés de Motepuliciano • Puebla, México"
+            },
+            en: {
+                pageTitle: "Heritage Record - Church of Santa Inés de Motepuliciano",
+                langBtn: "🌐 Español",
+                headerSchool: "Bachillerato General Oficial Gabino Barreda",
+                headerSubject: "Arts Subject • Heritage Registration and Cataloging Record",
+                headerTitle: "Church of Santa Inés de Motepuliciano",
+                headerSubtitle: "Puebla, México",
+                tabs: ["1. General", "2. Architecture", "3. History", "4. Bibliography"],
+                h2GeneralSingle: "General Identification Data",
+                h2ArqSingle: "Architectural Description",
+                h2HistSingle: "Historical Overview and Timeline",
+                h2BibSingle: "Bibliography",
+                generalRows: [
+                    ["Property:", "Church of Santa Inés de Motepuliciano"],
+                    ["Original use:", "Religious (Church and former convent of Dominican nuns)"],
+                    ["Current use:", "Catholic worship"],
+                    ["Location:", "Calle 3 Sur No. 903, Historic Center, Puebla, Pue."],
+                    ["Construction:", "17th Century (Founded in 1626)"],
+                    ["Style:", "Sobriety Puebla Baroque"],
+                    ["Protection:", "Historic Monument (INAH)"]
+                ],
+                arqHtml: `
+                    <p><strong>Exterior:</strong> Features a single-nave layout covered with lunette vaults. Its twin street portals stand out due to the strict cloister design of the nuns' upper choir.</p>
+                    <p><strong>Interior:</strong> Preserves neoclassical altars in elegant white stucco that replaced the original Baroque program, housing a central baldachin (ciprés) with the titular saint.</p>
+                `,
+                histHtml: `
+                    <p>Founded in <strong>1626</strong> by Don Jerónimo Luna and Doña Ana Carrillo to house Dominican nuns in the city of Puebla, becoming a landmark of viceregal convent life.</p>
+                    <div class="timeline-item"><strong>1620:</strong> Request for royal and ecclesiastical licenses to found the convent.</div>
+                    <div class="timeline-item"><strong>1626:</strong> Formal arrival of the first founding nuns from the Convent of Santa Catalina de Siena.</div>
+                    <div class="timeline-item"><strong>1659:</strong> Formal consecration of the building fabric and current temple.</div>
+                    <div class="timeline-item"><strong>1861:</strong> Cloister dissolution of the religious community following the Reform Laws and subsequent division of the building.</div>
+                `,
+                bibHtml: `
+                    <div class="biblio-item">Amerlinck, M. C., &amp; Ramos Medina, M. (1995). <em>Conventos de monjas: Fundaciones en el México virreinal</em>. Grupo Condumex.</div>
+                    <div class="biblio-item">Leicht, H. (2016). <em>Las calles de Puebla: Estudio histórico</em> (12th ed.). Secretaría de Cultura y Turismo.</div>
+                    <div class="biblio-item">Loreto López, R. (2000). <em>Los conventos femeninos y el mundo urbano de la Puebla de los Ángeles del siglo XVIII</em>. El Colegio de México.</div>
+                `,
+                vidDivTitle: "Cultural Diversity",
+                vidCortoTitle: "Short Film",
+                vidMindTitle: "Mindfulness",
+                vidMindPending: "Video not delivered yet. ",
+                vidMindUpload: "Add video: Mindfulness",
+                btnCedulaText: "Cédula",
+                btnDivText: "Diversidad cultural",
+                btnCortoText: "Cortometraje",
+                btnMindText: "Mindfulness",
+                footerText: "Bachillerato General Oficial Gabino Barreda • Arts • Church of Santa Inés de Motepuliciano • Puebla, México"
+            }
+        };
+
+      function buildTableHtml(rows) {
+            return "<table>" + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") + "</table>";
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const d = i18n[lang];
+
+            document.getElementById("page-title").textContent = d.pageTitle;
+            document.getElementById("btn-lang").textContent = d.langBtn;
+            document.getElementById("header-school").textContent = d.headerSchool;
+            document.getElementById("header-subject").textContent = d.headerSubject;
+            document.getElementById("header-title").textContent = d.headerTitle;
+            document.getElementById("header-subtitle").textContent = d.headerSubtitle;
+
+            d.tabs.forEach((label, idx) => {
+                document.getElementById("tab-" + idx).textContent = label;
+            });
+
+            document.getElementById("h2-general-single").textContent = d.h2GeneralSingle;
+            document.getElementById("h2-arq-single").textContent = d.h2ArqSingle;
+            document.getElementById("h2-hist-single").textContent = d.h2HistSingle;
+            document.getElementById("h2-bib-single").textContent = d.h2BibSingle;
+
+            document.getElementById("table-general-single").innerHTML = buildTableHtml(d.generalRows);
+            document.getElementById("body-arq-single").innerHTML = d.arqHtml;
+            document.getElementById("body-hist-single").innerHTML = d.histHtml;
+            document.getElementById("body-bib-single").innerHTML = d.bibHtml;
+
+            document.getElementById("vid-div-title").textContent = d.vidDivTitle;
+            document.getElementById("vid-corto-title").textContent = d.vidCortoTitle;
+            document.getElementById("vid-mind-title").textContent = d.vidMindTitle;
+            document.getElementById("msg-mindfulness").textContent = d.vidMindPending;
+            document.getElementById("vid-mind-upload").textContent = d.vidMindUpload;
+
+            document.getElementById("btn-cedula-text").textContent = d.btnCedulaText;
+            document.getElementById("btn-div-text").textContent = d.btnDivText;
+            document.getElementById("btn-corto-text").textContent = d.btnCortoText;
+            document.getElementById("btn-mind-text").textContent = d.btnMindText;
+
+            document.getElementById("footer-text").textContent = d.footerText;
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'es' ? 'en' : 'es');
+        }
+
+        function syncVideosOnViewChange() {
+            document.querySelectorAll('video').forEach(vid => {
+                vid.pause();
+            });
+            document.querySelectorAll('.view-section').forEach(sec => {
+                const isActive = sec.classList.contains('active');
+                sec.querySelectorAll('iframe').forEach(frame => {
+                    const targetSrc = frame.getAttribute('data-src');
+                    if (!targetSrc) return;
+                    if (isActive) {
+                        if (frame.getAttribute('src') !== targetSrc) {
+                            frame.setAttribute('src', targetSrc);
+                        }
+                    } else if (frame.getAttribute('src')) {
+                        frame.setAttribute('src', '');
+                    }
+                });
+            });
+        }
+
+        function switchView(viewId, btnId) {
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById('view-' + viewId).classList.add('active');
+            if (btnId) {
+                document.getElementById(btnId).classList.add('active');
+            }
+            syncVideosOnViewChange();
+        }
+
+        function switchTab(index) {
+            switchView('info', null);
+            const panes = document.querySelectorAll('.tab-pane');
+            const buttons = document.querySelectorAll('.tab-btn');
+            panes.forEach((p, i) => {
+                p.classList.toggle('active', i === index);
+                buttons[i].classList.toggle('active', i === index);
+            });
+        }
+
+        function loadVideoFile(event, videoId, pendingMsgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const videoEl = document.getElementById(videoId);
+            const fileURL = URL.createObjectURL(file);
+            videoEl.src = fileURL;
+            videoEl.style.display = 'block';
+            if (pendingMsgId) {
+                const note = document.getElementById(pendingMsgId);
+                if (note) note.style.display = 'none';
+            }
+        }
+
+        applyLanguage('es');
+        syncVideosOnViewChange();
+    </script>
+</body>
+</html>
